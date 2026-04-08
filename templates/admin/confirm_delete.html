@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Delete Article — Personal Blog{% endblock %}
+
+{% block nav_extra %}
+<a href="/admin/">Dashboard</a>
+<a href="/admin/logout">Log out</a>
+{% endblock %}
+
+{% block content %}
+<h1>Delete Article</h1>
+
+<div class="confirm-box">
+    <p>Are you sure you want to permanently delete <strong>{{ article.title }}</strong>?</p>
+    <p>This action cannot be undone.</p>
+    <form method="post" action="/admin/delete/{{ article.slug }}">
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a href="/admin/" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.env
+data/articles/*.json
+*.tmp
+*.swp
+.DS_Store
+.claude/
+.specify/
+specs/
+.env.example

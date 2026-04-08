@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — Personal Blog{% endblock %}
+
+{% block nav_extra %}
+<a href="/admin/logout">Log out</a>
+{% endblock %}
+
+{% block content %}
+<h1>Dashboard</h1>
+<p><a href="/admin/new" class="btn">New Article</a></p>
+
+{% if articles %}
+<table class="admin-table">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for article in articles %}
+        <tr>
+            <td>{{ article.title }}</td>
+            <td>{{ article.created_at[:10] }}</td>
+            <td>
+                <a href="/admin/edit/{{ article.slug }}">Edit</a>
+                <a href="/admin/delete/{{ article.slug }}" class="delete-link">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+    <p>No articles yet. Create your first article!</p>
+</div>
+{% endif %}
+{% endblock %}

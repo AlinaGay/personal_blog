@@ -1,0 +1,266 @@
+/* Reset and base */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.7;
+    color: #333;
+    background-color: #fafafa;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* Header */
+header {
+    padding: 2rem 0 1rem;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 2rem;
+}
+
+header nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+}
+
+header nav a {
+    color: #555;
+    text-decoration: none;
+    margin-left: 1rem;
+}
+
+header nav a:hover {
+    color: #000;
+}
+
+/* Main content */
+main {
+    min-height: 60vh;
+    padding-bottom: 2rem;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    color: #222;
+}
+
+h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Article list */
+.article-list {
+    list-style: none;
+}
+
+.article-list li {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.article-list h2 a {
+    color: #333;
+    text-decoration: none;
+}
+
+.article-list h2 a:hover {
+    color: #0066cc;
+}
+
+.article-meta {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 0.5rem;
+}
+
+.article-excerpt {
+    color: #555;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 0.5rem;
+    color: #0066cc;
+    text-decoration: none;
+}
+
+.read-more:hover {
+    text-decoration: underline;
+}
+
+/* Single article */
+.article-full {
+    padding-bottom: 2rem;
+}
+
+.article-full .article-meta {
+    margin-bottom: 1.5rem;
+}
+
+.article-full .article-body {
+    white-space: pre-wrap;
+}
+
+/* Empty state */
+.empty-state {
+    text-align: center;
+    padding: 3rem 0;
+    color: #888;
+}
+
+/* Forms */
+form {
+    max-width: 600px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+    margin-top: 1rem;
+}
+
+input[type="text"],
+input[type="password"],
+textarea {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+textarea {
+    min-height: 300px;
+    resize: vertical;
+}
+
+button, .btn {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    margin-top: 1rem;
+    margin-right: 0.5rem;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    color: #fff;
+    background-color: #0066cc;
+}
+
+button:hover, .btn:hover {
+    background-color: #0052a3;
+}
+
+.btn-danger {
+    background-color: #cc3333;
+}
+
+.btn-danger:hover {
+    background-color: #a32929;
+}
+
+.btn-secondary {
+    background-color: #888;
+}
+
+.btn-secondary:hover {
+    background-color: #666;
+}
+
+/* Error messages */
+.error {
+    color: #cc3333;
+    background-color: #ffe6e6;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+/* Admin dashboard */
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+.admin-table th,
+.admin-table td {
+    text-align: left;
+    padding: 0.75rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.admin-table th {
+    background-color: #f0f0f0;
+    font-weight: bold;
+}
+
+.admin-table td a {
+    color: #0066cc;
+    text-decoration: none;
+    margin-right: 0.75rem;
+}
+
+.admin-table td a:hover {
+    text-decoration: underline;
+}
+
+.admin-table td a.delete-link {
+    color: #cc3333;
+}
+
+/* Confirm delete */
+.confirm-box {
+    background-color: #fff3f3;
+    border: 1px solid #ffcccc;
+    padding: 1.5rem;
+    border-radius: 4px;
+    margin-top: 1rem;
+}
+
+/* Footer */
+footer {
+    padding: 1.5rem 0;
+    border-top: 1px solid #ddd;
+    text-align: center;
+    color: #888;
+    font-size: 0.85rem;
+}
+
+/* 404 page */
+.not-found {
+    text-align: center;
+    padding: 3rem 0;
+}
+
+.not-found h1 {
+    font-size: 3rem;
+    color: #ccc;
+}
+
+/* Login page */
+.login-form {
+    max-width: 400px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}

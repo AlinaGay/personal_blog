@@ -1,50 +1,124 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+  Sync Impact Report
+  ==================
+  Version change: 1.0.0 → 1.1.0
+  Modified principles:
+    - IV. Secure Admin Boundary: "HTTP Basic Authentication" →
+      "session-based authentication with login form and secure cookie"
+  Added sections: None
+  Removed sections: None
+  Templates requiring updates:
+    - .specify/templates/plan-template.md ✅ no changes needed (generic)
+    - .specify/templates/spec-template.md ✅ no changes needed (generic)
+    - .specify/templates/tasks-template.md ✅ no changes needed (generic)
+  Follow-up TODOs: None
+-->
+
+# Personal Blog Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Server-Side Rendering Only
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+All pages MUST be rendered on the server using Jinja2 templates.
+No client-side JavaScript is permitted. All user interactions
+(navigation, form submissions, CRUD operations) MUST use standard
+HTML forms and HTTP redirects. FastAPI serves fully rendered HTML
+responses for every route.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+**Rationale**: Keeps the stack simple, eliminates frontend build
+tooling, and ensures the blog works without JavaScript enabled.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### II. Filesystem JSON Storage
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+All article data MUST be stored as individual JSON files on the
+local filesystem. No database (SQL or NoSQL) is permitted. Each
+article MUST be a self-contained JSON file with a unique identifier
+derived from its filename. File I/O operations MUST handle
+concurrent access safely.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Eliminates database setup/migration complexity.
+Articles are human-readable, version-controllable, and trivially
+portable.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### III. Minimal Dependencies
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+The project MUST use only the following core dependencies:
+Python, FastAPI, Jinja2, and uvicorn. Additional libraries MUST
+be justified by a concrete need that cannot be met by the standard
+library or existing dependencies. No ORMs, no frontend frameworks,
+no build tools beyond pip.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale**: A personal blog does not warrant complex tooling.
+Fewer dependencies mean fewer security surfaces and easier
+maintenance.
+
+### IV. Secure Admin Boundary
+
+All admin routes (publish, edit, delete, dashboard) MUST be
+protected by session-based authentication with a login form
+and secure cookie. Guest routes (home page, article view) MUST
+remain publicly accessible without authentication. Admin
+credentials MUST NOT be hardcoded in source files; they MUST be
+loaded from environment variables or a configuration file
+excluded from version control.
+
+**Rationale**: Clear separation between public and private
+functionality. Session-based auth with a login form enables
+proper logout support and a consistent user experience without
+requiring client-side JavaScript.
+
+### V. Clear Guest/Admin Separation
+
+The application MUST enforce a strict boundary between guest-facing
+and admin-facing functionality at the routing level. Guest routes
+serve read-only content. Admin routes serve the dashboard and all
+write operations (create, update, delete). Templates for guest and
+admin sections MUST be organized in separate directories.
+
+**Rationale**: Prevents accidental exposure of admin functionality
+to unauthenticated users and keeps the codebase navigable.
+
+## Technology Constraints
+
+- **Language**: Python 3.11+
+- **Framework**: FastAPI with Jinja2Templates for HTML rendering
+- **Templating**: Jinja2 with template inheritance (base layout)
+- **Styling**: Plain CSS — no preprocessors, no CSS frameworks
+  required (optional lightweight framework permitted if justified)
+- **Storage**: JSON files in a dedicated `data/articles/` directory
+- **Server**: Uvicorn (development and production)
+- **Auth**: Session-based authentication via login form and
+  HttpOnly cookie
+- **No JavaScript**: Zero client-side JS in delivered HTML
+- **No REST API**: No JSON API endpoints; all routes return HTML
+
+## Development Workflow
+
+- All changes MUST be tested manually by verifying rendered pages
+  in a browser before committing.
+- Article JSON files MUST validate against a consistent schema
+  (title, slug, content, author, created_at, updated_at).
+- Templates MUST use Jinja2 inheritance with a shared base layout
+  to avoid markup duplication.
+- Commits MUST be atomic: one logical change per commit.
+- The `data/articles/` directory MUST be excluded from version
+  control (add to `.gitignore`) except for an optional seed/sample
+  file for development.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution is the authoritative guide for all development
+  decisions on this project. When a proposed change conflicts with
+  a principle, the principle takes precedence unless the
+  constitution is formally amended first.
+- **Amendment procedure**: Any principle change MUST be documented
+  with rationale, the constitution version MUST be incremented per
+  semantic versioning (MAJOR for removals/redefinitions, MINOR for
+  additions, PATCH for clarifications), and the Last Amended date
+  MUST be updated.
+- **Compliance review**: Before merging any feature branch, verify
+  that the change does not violate any stated principle. If a
+  violation is necessary, amend the constitution first.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.0 | **Ratified**: 2026-04-08 | **Last Amended**: 2026-04-08

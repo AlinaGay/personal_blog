@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == "create" %}New Article{% else %}Edit Article{% endif %} — Personal Blog{% endblock %}
+
+{% block nav_extra %}
+<a href="/admin/">Dashboard</a>
+<a href="/admin/logout">Log out</a>
+{% endblock %}
+
+{% block content %}
+<h1>{% if mode == "create" %}New Article{% else %}Edit Article{% endif %}</h1>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<form method="post" action="{% if mode == 'create' %}/admin/new{% else %}/admin/edit/{{ article.slug }}{% endif %}">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="{{ article.title }}" required>
+
+    <label for="body">Body</label>
+    <textarea id="body" name="body" required>{{ article.body }}</textarea>
+
+    <button type="submit">{% if mode == "create" %}Publish{% else %}Save Changes{% endif %}</button>
+    <a href="/admin/" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

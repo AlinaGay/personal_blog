@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Home — Personal Blog{% endblock %}
+
+{% block content %}
+<h1>Articles</h1>
+
+{% if articles %}
+<ul class="article-list">
+    {% for article in articles %}
+    <li>
+        <h2><a href="/article/{{ article.slug }}">{{ article.title }}</a></h2>
+        <p class="article-meta">{{ article.created_at[:10] }} &middot; {{ article.author }}</p>
+        <p class="article-excerpt">{{ article.body[:200] }}{% if article.body|length > 200 %}...{% endif %}</p>
+        <a href="/article/{{ article.slug }}" class="read-more">Read more &rarr;</a>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<div class="empty-state">
+    <p>No articles have been published yet. Check back soon!</p>
+</div>
+{% endif %}
+{% endblock %}

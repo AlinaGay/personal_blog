@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}{{ article.title }} — Personal Blog{% endblock %}
+
+{% block content %}
+<article class="article-full">
+    <h1>{{ article.title }}</h1>
+    <p class="article-meta">{{ article.created_at[:10] }} &middot; {{ article.author }}</p>
+    <div class="article-body">{{ article.body }}</div>
+</article>
+<p><a href="/">&larr; Back to all articles</a></p>
+{% endblock %}
